@@ -1,0 +1,23 @@
+# Dependencias: se instalan dentro del contenedor
+vendor
+node_modules
+
+# Configuración de Git y de PhpStorm
+.git
+.idea
+
+# Archivos generados en tu PC que no deben ir a la imagen
+storage/logs/*.log
+storage/framework/views/*.php
+bootstrap/cache/*.php
+
+# Base de datos SQLite antigua (usamos MySQL)
+database/database.sqlite
+
+# Variables con secretos: no deben ir dentro de la imagen
+.env
+.env.*
+
+# Se genera en la etapa de Node del Dockerfile
+public/build
+public/hot

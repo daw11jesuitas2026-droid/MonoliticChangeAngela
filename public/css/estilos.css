@@ -1,0 +1,275 @@
+:root {
+  --c-texto: #2b2d31;
+  --c-secundario: #5f6066;
+  --c-borde: #d6d6dc;
+  --c-rojo: #e02020;
+  --c-azul: #1d3ec8;
+  --c-azul-claro: #c5cdf5;
+
+  --bs-body-font-family: 'Lato', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --bs-body-color: var(--c-texto);
+}
+
+.navbar .nav-link {
+  color: var(--c-texto);
+  font-weight: 700;
+}
+
+.btn-change {
+  --bs-btn-color: var(--c-texto);
+  --bs-btn-border-color: #9a9aa5;
+  --bs-btn-hover-color: var(--c-texto);
+  --bs-btn-hover-bg: #f3f3f5;
+  --bs-btn-hover-border-color: var(--c-texto);
+  --bs-btn-active-color: var(--c-texto);
+  --bs-btn-active-bg: #e9e9ee;
+  --bs-btn-active-border-color: var(--c-texto);
+  --bs-btn-font-weight: 700;
+  --bs-btn-border-radius: .5rem;
+}
+
+.text-change { color: var(--c-rojo); }
+
+.titulo-seccion {
+  font-weight: 900;
+  font-size: 1.75rem;
+  line-height: 1.15;
+}
+
+footer a {
+  color: var(--c-secundario);
+  text-decoration: none;
+}
+footer a:hover { text-decoration: underline; }
+
+.hero-titulo {
+  font-weight: 900;
+  font-size: 2.75rem;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+}
+
+.caja-inicio {
+  background: #fff;
+  border: 1px solid #ececf0;
+  border-radius: .75rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .1);
+}
+.caja-inicio:focus-within { border-color: var(--c-texto); }
+.caja-inicio textarea {
+  resize: none;
+  padding: 1rem 3rem 1rem 1rem;
+  border-radius: .75rem;
+}
+.caja-inicio textarea:focus { box-shadow: none; }
+
+/* Historias: scroll horizontal con "imán" en móvil */
+.historias { scroll-snap-type: x mandatory; }
+.historias > * { scroll-snap-align: start; }
+.historia img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+.historia-badge {
+  position: relative;
+  margin-top: -1.75rem;
+  padding: .35rem .5rem;
+  background: #fff;
+  border: 1px solid var(--c-borde);
+  border-radius: 50rem;
+  font-size: .85rem;
+  line-height: 1.3;
+}
+
+.paso { position: relative; }
+.paso-num {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--c-azul-claro);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--c-azul);
+  font-weight: 700;
+}
+
+.accordion {
+  --bs-accordion-border-radius: .75rem;
+  --bs-accordion-inner-border-radius: .75rem;
+  --bs-accordion-active-bg: #fff;
+  --bs-accordion-active-color: var(--c-texto);
+  --bs-accordion-btn-focus-box-shadow: none;
+}
+
+.tarjeta-peticion img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: .5rem;
+}
+
+.tarjeta-patrocinada {
+  border-color: #ececf0;
+  border-radius: .75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+  overflow: hidden;
+}
+.tarjeta-patrocinada .card-img-top {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.firmas {
+  color: var(--c-azul);
+  font-weight: 700;
+}
+
+.listado-titulo {
+  font-weight: 900;
+  font-size: 2.5rem;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+}
+.buscador .input-group-text,
+.buscador .form-control {
+  border-color: #9a9aa5;
+  padding-top: .65rem;
+  padding-bottom: .65rem;
+}
+.buscador .input-group-text { border-right: 0; }
+.buscador .form-control { border-left: 0; }
+
+.tarjeta-explorar {
+  border: 0;
+  border-radius: .75rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .08);
+}
+.icono-explorar {
+  font-size: 2rem;
+  color: #f5a300;
+}
+
+.chip-tema {
+  --bs-btn-color: var(--c-azul);
+  --bs-btn-border-color: var(--c-azul-claro);
+  --bs-btn-hover-color: var(--c-azul);
+  --bs-btn-hover-bg: #eef1fd;
+  --bs-btn-hover-border-color: var(--c-azul);
+  --bs-btn-border-radius: .5rem;
+}
+
+.detalle-imagen {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.detalle-titulo {
+  font-weight: 900;
+  font-size: 1.85rem;
+  line-height: 1.15;
+}
+.texto-peticion { font-size: 1.05rem; line-height: 1.6; }
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--c-azul-claro);
+  color: var(--c-azul);
+  font-weight: 700;
+}
+
+.compartir {
+  display: block;
+  color: var(--c-texto);
+  text-decoration: none;
+}
+.compartir i {
+  display: block;
+  font-size: 1.4rem;
+  margin-bottom: .25rem;
+}
+
+.btn-firma {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--c-rojo);
+  --bs-btn-border-color: var(--c-rojo);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #c01818;
+  --bs-btn-hover-border-color: #c01818;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #a81414;
+  --bs-btn-font-weight: 700;
+  --bs-btn-padding-y: .75rem;
+  --bs-btn-border-radius: .5rem;
+}
+
+.con-barra-firma { padding-bottom: 5rem; }
+
+.badge-victoria {
+  position: absolute;
+  top: .75rem;
+  left: .75rem;
+  padding: .2rem .6rem;
+  background: #fff;
+  border-radius: 50rem;
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--c-secundario);
+}
+
+.input-titulo {
+  font-size: 1.75rem;
+  font-weight: 900;
+  padding: 1rem;
+  border-color: #ececf0;
+  resize: none;
+}
+.input-titulo::placeholder { color: #d0d0d6; }
+
+.editor {
+  border: 1px solid var(--c-secundario);
+  border-radius: .5rem;
+  overflow: hidden;
+}
+.editor:focus-within { box-shadow: 0 0 0 .2rem rgba(43, 45, 49, .15); }
+.editor textarea:focus { box-shadow: none; }
+.editor-barra {
+  border-bottom: 1px solid #ececf0;
+  padding: .25rem;
+}
+.editor-barra .btn-group + .btn-group { border-left: 1px solid #ececf0; }
+.was-validated .editor:has(textarea:invalid) { border-color: var(--bs-form-invalid-border-color); }
+
+@media (min-width: 768px) {
+  .hero-titulo { font-size: 4rem; }
+  .titulo-seccion { font-size: 2.25rem; }
+  .listado-titulo { font-size: 3.75rem; }
+  .detalle-titulo { font-size: 2.5rem; }
+  .input-titulo { font-size: 2.25rem; }
+
+  /* Línea que une los círculos de los pasos (solo en horizontal) */
+  .paso:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 1.5rem;
+    left: calc(50% + 1.5rem);
+    right: calc(-50% + 1.5rem);
+    height: 1px;
+    background: var(--c-azul-claro);
+  }
+}
+
+@media (min-width: 992px) {
+  .hero-titulo { font-size: 5rem; }
+  .listado-titulo { font-size: 4.5rem; }
+  .detalle-titulo { font-size: 3rem; }
+
+  /* En escritorio el formulario va en la columna lateral: sin barra fija */
+  .con-barra-firma { padding-bottom: 0; }
+  .columna-firma { top: 1rem; }
+}
