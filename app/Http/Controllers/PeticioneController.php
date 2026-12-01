@@ -127,7 +127,6 @@ class PeticioneController extends Controller
         return response()->json(['message' => 'Peticion encontrada', 'data' =>$firmantes],200);
     }
 
-    // CAMBIO: antes guardarImagen (una sola). Ahora recorre todas las que lleguen
     private function guardarImagenes(Request $request, Peticione $peticion): void
     {
         // Si no se sube ninguna, file() devuelve [] y el foreach no se ejecuta
@@ -196,7 +195,6 @@ class PeticioneController extends Controller
         $peticion->categoria()->associate(Categoria::findOrFail($request->input('categoria_id')));
         $peticion->save();
 
-        // CAMBIO: primero se eliminan las marcadas (archivo y registro) y luego se añaden las nuevas
         foreach ($aBorrar as $file) {
             Storage::disk('public')->delete($file->file_path);
             $file->delete();
