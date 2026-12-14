@@ -102,4 +102,17 @@ class AdminPeticionesController extends Controller
 
         return redirect()->route('admin.peticiones.index')->with('success', 'Petición actualizada correctamente.');
     }
+    public function delete($id)
+    {
+        $peticion = Peticione::findOrFail($id);
+
+        foreach ($peticion->files as $file) {
+            Storage::disk('public')->delete($file->file_path);
+        }
+        $peticion->files()->delete();
+        $peticion->firmantes()->detach();
+        $peticion->delete();
+
+        return redirect()->route('admin.peticiones.index')->with('success', 'Petición eliminada correctamente.');
+    }
 }
