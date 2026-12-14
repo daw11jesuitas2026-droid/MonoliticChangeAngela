@@ -22,7 +22,7 @@
             </a>
 
             <div class="d-flex align-items-center gap-3">
-                <a class="nav-link fw-bold" href="{{ route('home') }}"><i class="bi bi-box-arrow-up-right me-1"></i>Ver la web</a>
+                <a class="btn btn-change" href="{{ route('home') }}"><i class="bi bi-box-arrow-up-right me-1"></i>Ver la web</a>
 
                 @auth
                     <div class="dropdown">

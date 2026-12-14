@@ -37,6 +37,14 @@
                 </ul>
 
                 <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-2 gap-lg-3 py-3 py-lg-0">
+                    @auth
+                        @if (Auth::user()->role == 2)
+                            <a class="btn btn-dark fw-bold" href="{{ route('admin.peticiones.index') }}">
+                                <i class="bi bi-speedometer2 me-1"></i>Panel admin
+                            </a>
+                        @endif
+                    @endauth
+
                     <a class="btn btn-change" href="{{ route('peticiones.create') }}">Inicia una petición</a>
 
                     @guest
