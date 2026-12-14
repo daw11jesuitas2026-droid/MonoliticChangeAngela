@@ -310,3 +310,24 @@ footer a:hover { text-decoration: underline; }
     font-size: .8rem;
     font-weight: 700;
 }
+
+/* Tabla del listado de admin */
+.tabla-admin thead th {
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--c-secundario);
+    background: #fafafb;
+    font-weight: 700;
+}
+.tabla-admin td { padding-top: .6rem; padding-bottom: .6rem; }
+.tabla-admin tbody tr:hover > * { background: #fafafb; }
+.miniatura {
+    width: 64px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: .35rem;
+    flex-shrink: 0;
+}
+.tabla-admin .btn-firma { --bs-btn-padding-y: .25rem; }
+.boton-estado { min-width: 9.5rem; }

@@ -49,7 +49,7 @@ class AdminPeticionesController extends Controller
             return back()->withError($exception->getMessage())->withInput();
         }
 
-        return redirect()->route('admin.peticiones.mine')->with('success', 'Petición creada correctamente.');
+        return redirect()->route('admin.peticiones.index')->with('success', 'Petición creada correctamente.');
     }
     private function guardarImagenes(Request $request, Peticione $peticion): void
     {
@@ -61,5 +61,45 @@ class AdminPeticionesController extends Controller
                 'file_path' => $ruta,
             ]);
         }
+    }
+    public function edit($id)
+    {
+        $peticion = Peticione::findOrFail($id);
+        $categorias = Categoria::all();
+        return view('admin.peticiones.edit-add', compact('peticion', 'categorias'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $peticion = Peticione::findOrFail($id);
+
+        $request->validate([
+            'titulo' => 'required|max:255',
+            'descripcion' => 'required',
+            'destinatario' => 'required|max:255',
+            'categoria_id' => 'required|exists:categorias,id',
+            'imagenes' => 'nullable|array|max:3',
+            'imagenes.*' => 'image|mimes:jpg,jpeg,png,webp|max:2048',
+            'borrar' => 'nullable|array',
+        ]);
+
+        $aBorrar = $peticion->files()->whereIn('id', $request->input('borrar', []))->get();
+
+        $nuevas = count($request->file('imagenes', []));
+        if ($peticion->files()->count() - $aBorrar->count() + $nuevas > 3) {
+            return back()->withErrors(['imagenes' => 'Una petición puede tener como máximo 3 imágenes.'])->withInput();
+        }
+
+        $peticion->fill($request->only(['titulo', 'descripcion', 'destinatario']));
+        $peticion->categoria()->associate(Categoria::findOrFail($request->input('categoria_id')));
+        $peticion->save();
+
+        foreach ($aBorrar as $file) {
+            Storage::disk('public')->delete($file->file_path);
+            $file->delete();
+        }
+        $this->guardarImagenes($request, $peticion);
+
+        return redirect()->route('admin.peticiones.index')->with('success', 'Petición actualizada correctamente.');
     }
 }

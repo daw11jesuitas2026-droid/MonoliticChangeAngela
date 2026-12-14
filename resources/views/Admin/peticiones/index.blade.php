@@ -11,61 +11,72 @@
         </a>
     </div>
 
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-4">
-        @forelse ($peticiones as $peticion)
-            <div class="col">
-                <article class="card tarjeta-patrocinada h-100">
-                    <div class="position-relative">
-                        <img src="{{ $peticion->files->first() ? asset('storage/' . $peticion->files->first()->file_path) : asset('img/peticion-' . ($loop->index % 4 + 1) . '.jpg') }}" class="card-img-top" alt="">
-                        @if ($peticion->estado === 'aceptada')
-                            <span class="badge-estado text-success-emphasis bg-success-subtle"><i class="bi bi-check-circle me-1"></i>Aceptada</span>
-                        @else
-                            <span class="badge-estado text-warning-emphasis bg-warning-subtle"><i class="bi bi-hourglass-split me-1"></i>Pendiente</span>
-                        @endif
-                    </div>
-
-                    <div class="card-body d-flex flex-column">
-                        <span class="small text-secondary mb-1">{{ $peticion->categoria->nombre }}</span>
-                        <h2 class="h6 fw-bold">{{ $peticion->titulo }}</h2>
-                        <p class="small text-secondary mb-2">
-                            <i class="bi bi-person me-1"></i>Para: {{ $peticion->destinatario }}
-                        </p>
-                        <p class="firmas mt-auto mb-3"><i class="bi bi-pen"></i> {{ number_format($peticion->firmantes, 0, ',', '.') }} firmas</p>
-
-                        <form action="{{ route('admin.peticiones.estado', $peticion->id) }}" method="POST" class="mb-2">
-                            @csrf
-                            @method('PUT')
+    <div class="card tarjeta-patrocinada">
+        <div class="table-responsive">
+            <table class="table tabla-admin align-middle mb-0">
+                <thead>
+                <tr>
+                    <th scope="col" class="ps-3">Petición</th>
+                    <th scope="col">Categoría</th>
+                    <th scope="col">Destinatario</th>
+                    <th scope="col" class="text-end">Firmas</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col" class="text-end pe-3">Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                @forelse ($peticiones as $peticion)
+                    <tr>
+                        <td class="ps-3">
+                            <div class="d-flex align-items-center gap-3">
+                                @if ($peticion->files->first())
+                                    <img src="{{ asset('storage/' . $peticion->files->first()->file_path) }}" class="miniatura" alt="">
+                                @else
+                                    <div class="miniatura bg-light"></div>
+                                @endif
+                                <span class="fw-bold">{{ $peticion->titulo }}</span>
+                            </div>
+                        </td>
+                        <td class="text-secondary">{{ $peticion->categoria->nombre }}</td>
+                        <td class="text-secondary">{{ $peticion->destinatario }}</td>
+                        <td class="text-end firmas">{{ number_format($peticion->firmantes, 0, ',', '.') }}</td>
+                        <td>
                             @if ($peticion->estado === 'aceptada')
-                                <button type="submit" class="btn btn-change w-100">Pasar a pendiente</button>
+                                <span class="badge rounded-pill text-success-emphasis bg-success-subtle">Aceptada</span>
                             @else
-                                <button type="submit" class="btn btn-firma w-100">Aceptar y publicar</button>
+                                <span class="badge rounded-pill text-warning-emphasis bg-warning-subtle">Pendiente</span>
                             @endif
-                        </form>
-
-                        <div class="d-flex gap-2">
-                            <a href="{{ route('peticiones.show', $peticion->id) }}" class="btn btn-change flex-fill" title="Ver en la web">
-                                <i class="bi bi-eye"></i>
-                            </a>
-                            <a href="{{ route('admin.peticiones.edit', $peticion->id) }}" class="btn btn-change flex-fill" title="Editar">
-                                <i class="bi bi-pencil"></i>
-                            </a>
-                            <form action="{{ route('admin.peticiones.delete', $peticion->id) }}" method="POST" class="flex-fill"
-                                  onsubmit="return confirm('¿Seguro que quieres eliminar «{{ addslashes($peticion->titulo) }}»? Esta acción no se puede deshacer.');">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-outline-danger w-100" title="Eliminar">
-                                    <i class="bi bi-trash"></i>
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        @empty
-            <div class="col-12">
-                <p class="text-secondary">Todavía no hay peticiones.</p>
-            </div>
-        @endforelse
+                        </td>
+                        <td class="pe-3">
+                            <div class="d-flex justify-content-end align-items-center gap-1">
+                                <form action="{{ route('admin.peticiones.estado', $peticion->id) }}" method="POST">
+                                    @csrf
+                                    @method('PUT')
+                                    @if ($peticion->estado === 'aceptada')
+                                        <button type="submit" class="btn btn-change btn-sm boton-estado">Pasar a pendiente</button>
+                                    @else
+                                        <button type="submit" class="btn btn-firma btn-sm boton-estado">Aceptar</button>
+                                    @endif
+                                </form>
+                                <a href="{{ route('peticiones.show', $peticion->id) }}" class="btn btn-change btn-sm" title="Ver en la web"><i class="bi bi-eye"></i></a>
+                                <a href="{{ route('admin.peticiones.edit', $peticion->id) }}" class="btn btn-change btn-sm" title="Editar"><i class="bi bi-pencil"></i></a>
+                                <form action="{{ route('admin.peticiones.delete', $peticion->id) }}" method="POST"
+                                      onsubmit="return confirm('¿Seguro que quieres eliminar «{{ addslashes($peticion->titulo) }}»? Esta acción no se puede deshacer.');">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-outline-danger btn-sm" title="Eliminar"><i class="bi bi-trash"></i></button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="6" class="text-secondary text-center py-4">Todavía no hay peticiones.</td>
+                    </tr>
+                @endforelse
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <div class="mt-4">

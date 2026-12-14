@@ -1,11 +1,11 @@
-@extends('layouts.public')
+@extends('layouts.admin')
 
 @section('content')
     <div class="container py-5">
         <div class="row justify-content-center">
             <div class="col-12 col-md-10 col-lg-7">
 
-                <form action="{{ isset($peticion) ? route('peticiones.update', $peticion->id) : route('peticiones.store') }}"
+                <form action="{{ isset($peticion) ? route('admin.peticiones.update', $peticion->id) : route('admin.peticiones.store') }}"
                       method="POST" enctype="multipart/form-data">
                     @csrf
                     @isset($peticion)
@@ -102,7 +102,7 @@
                     </div>
 
                     <div class="d-flex justify-content-end align-items-center gap-3 mt-4">
-                        <a href="{{ route('peticiones.mine') }}" class="btn btn-change px-4 py-2">Volver</a>
+                        <a href="{{ route('admin.peticiones.index') }}" class="btn btn-change px-4 py-2">Volver</a>
                         <button type="submit" class="btn btn-firma fw-bold px-3 py-2">{{ isset($peticion) ? 'Guardar cambios' : 'Publicar petición' }}</button>
                     </div>
                 </form>
