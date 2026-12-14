@@ -129,7 +129,6 @@ class PeticioneController extends Controller
 
     private function guardarImagenes(Request $request, Peticione $peticion): void
     {
-        // Si no se sube ninguna, file() devuelve [] y el foreach no se ejecuta
         foreach ($request->file('imagenes', []) as $archivo) {
             $ruta = $archivo->store('peticiones', 'public');
 
@@ -178,7 +177,6 @@ class PeticioneController extends Controller
             'descripcion' => 'required',
             'destinatario' => 'required|max:255',
             'categoria_id' => 'required|exists:categorias,id',
-            // CAMBIO: array de imágenes nuevas y array de ids de imágenes a eliminar
             'imagenes' => 'nullable|array|max:3',
             'imagenes.*' => 'image|mimes:jpg,jpeg,png,webp|max:2048',
             'borrar' => 'nullable|array',

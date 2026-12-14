@@ -5,6 +5,10 @@ use App\Http\Controllers\PeticioneController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\AdminPeticionesController;
+use App\Http\Controllers\Admin\AdminCategoriasController;
+use App\Http\Controllers\Admin\AdminUsersController;
+
 
 Route::get('/', [PagesController::class, 'home'])->name('home');
 
@@ -37,6 +41,26 @@ Route::controller(PeticioneController::class)->group(function () {
         Route::get('peticiones/edit/{id}', 'edit')->name('peticiones.edit');
     });
 
+});
+
+Route::middleware('admin')->controller(AdminPeticionesController::class)->group(function () {
+    Route::get('admin', 'index')->name('admin.home');
+    Route::get('admin/peticiones/index', 'index')->name('admin.peticiones.index');
+    Route::get('admin/peticiones/{id}', 'show')->name('admin.peticiones.show');
+    Route::get('admin/peticion/add', 'create')->name('admin.peticiones.create');
+    Route::get('admin/peticiones/edit/{id}', 'edit')->name('admin.peticiones.edit');
+    Route::post('admin/peticiones', 'store')->name('admin.peticiones.store');
+    Route::delete('admin/peticiones/{id}', 'delete')->name('admin.peticiones.delete');
+    Route::put('admin/peticiones/{id}', 'update')->name('admin.peticiones.update');
+    Route::put('admin/peticiones/estado/{id}', 'cambiarEstado')->name('admin.peticiones.estado');
+});
+
+Route::middleware('admin')->controller(AdminCategoriasController::class)->group(function () {
+    Route::get('admin/categorias/index', 'index')->name('admin.categorias.index');
+});
+
+Route::middleware('admin')->controller(AdminUsersController::class)->group(function () {
+    Route::get('admin/users/index', 'index')->name('admin.users.index');
 });
 
 require __DIR__.'/auth.php';

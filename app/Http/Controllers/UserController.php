@@ -39,7 +39,7 @@ class UserController extends Controller
     public function listPeticiones ($id){
         $user = User::findOrFail($id);
         $peticiones = $user->peticiones()->get();
-        return response()->json(['message'=>'Peticiones','data'=>$peticiones],201);
+        return response()->json(['message'=>'peticiones','data'=>$peticiones],201);
     }
     public function listUsuarios($id): \Illuminate\Http\JsonResponse
     {
