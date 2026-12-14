@@ -35,7 +35,11 @@
                         </button>
                     </div>
                 @else
-                    <img src="{{ $peticion->files->first() ? asset('storage/' . $peticion->files->first()->file_path) : asset('img/peticion-detalle.jpg') }}" class="img-fluid rounded-3 w-100 detalle-imagen" alt="">
+                    @if ($peticion->files->first())
+                        <img src="{{ asset('storage/' . $peticion->files->first()->file_path) }}" class="img-fluid rounded-3 w-100 detalle-imagen" alt="">
+                    @else
+                        <div class="rounded-3 w-100 detalle-imagen bg-light"></div>
+                    @endif
                 @endif
             </div>
         </div>

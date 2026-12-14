@@ -39,7 +39,7 @@ class PeticioneController extends Controller
     public function listMine()
     {
         try {
-            $peticiones = Auth::user()->peticiones()->paginate(5);
+            $peticiones = Auth::user()->peticiones()->latest()->paginate(5);
         } catch (\Exception $exception) {
             return redirect()->route('home')->withError($exception->getMessage());
         }

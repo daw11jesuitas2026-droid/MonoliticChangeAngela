@@ -98,7 +98,11 @@
                 @forelse ($peticiones as $peticion)
                     <div class="col">
                         <article class="card tarjeta-patrocinada h-100">
-                            <img src="{{ $peticion->files->first() ? asset('storage/' . $peticion->files->first()->file_path) : asset('img/peticion-' . ($loop->index % 4 + 1) . '.jpg') }}" class="card-img-top" alt="">
+                            @if ($peticion->files->first())
+                                <img src="{{ asset('storage/' . $peticion->files->first()->file_path) }}" class="card-img-top" alt="">
+                            @else
+                                <div class="card-img-top ratio ratio-16x9 bg-light"></div>
+                            @endif
                             <div class="card-body d-flex flex-column">
                                 <span class="small text-secondary mb-1">{{ $peticion->categoria->nombre }}</span>
                                 <h3 class="h6 fw-bold">{{ $peticion->titulo }}</h3>
