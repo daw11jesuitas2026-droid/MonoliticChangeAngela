@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Auth\Access\AuthorizationException;
 
 class PeticioneController extends Controller
 {
@@ -147,16 +148,18 @@ class PeticioneController extends Controller
         $peticion->files()->delete();
     }
 
-    private function puedeModificar(Peticione $peticion): bool
+    /**private function puedeModificar(Peticione $peticion): bool
     {
         return (int) $peticion->user_id === (int) Auth::id()
             && $peticion->firmantes()->count() === 0;
-    }
+    }**/
 
     public function edit($id)
     {
         $peticion = Peticione::findOrFail($id);
-        if (! $this->puedeModificar($peticion)) {
+        try {
+            $this->authorize('update', $peticion);
+        } catch (AuthorizationException $e) {
             return redirect()->route('peticiones.mine')
                 ->withError('Solo puedes modificar tus peticiones mientras no tengan firmas.');
         }
@@ -167,7 +170,9 @@ class PeticioneController extends Controller
     public function update(Request $request, $id)
     {
         $peticion = Peticione::findOrFail($id);
-        if (! $this->puedeModificar($peticion)) {
+        try {
+            $this->authorize('update', $peticion);
+        } catch (AuthorizationException $e) {
             return redirect()->route('peticiones.mine')
                 ->withError('Solo puedes modificar tus peticiones mientras no tengan firmas.');
         }
@@ -205,7 +210,9 @@ class PeticioneController extends Controller
     public function delete($id)
     {
         $peticion = Peticione::findOrFail($id);
-        if (! $this->puedeModificar($peticion)) {
+        try {
+            $this->authorize('delete', $peticion);
+        } catch (AuthorizationException $e) {
             return redirect()->route('peticiones.mine')
                 ->withError('Solo puedes eliminar tus peticiones mientras no tengan firmas.');
         }
