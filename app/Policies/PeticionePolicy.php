@@ -28,7 +28,6 @@ class PeticionePolicy
     {
         return true;
     }
-
     public function update(User $user, Peticione $peticione): bool
     {
         return $user->role == 1

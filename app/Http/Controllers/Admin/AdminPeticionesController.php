@@ -115,4 +115,12 @@ class AdminPeticionesController extends Controller
 
         return redirect()->route('admin.peticiones.index')->with('success', 'Petición eliminada correctamente.');
     }
+    public function cambiarEstado($id)
+    {
+        $peticion = Peticione::findOrFail($id);
+        $peticion->estado = $peticion->estado === 'aceptada' ? 'pendiente' : 'aceptada';
+        $peticion->save();
+
+        return back()->with('success', 'Estado actualizado.');
+    }
 }
