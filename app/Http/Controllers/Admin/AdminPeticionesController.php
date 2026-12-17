@@ -21,6 +21,11 @@ class AdminPeticionesController extends Controller
         $categorias = Categoria::all();
         return view('admin.peticiones.edit-add', compact('categorias'));
     }
+    public function show($id)
+    {
+        $peticion = Peticione::with(['categoria', 'user', 'files'])->findOrFail($id);
+        return view('admin.peticiones.show', compact('peticion'));
+    }
 
     public function store(Request $request)
     {
