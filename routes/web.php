@@ -57,6 +57,12 @@ Route::middleware('admin')->controller(AdminPeticionesController::class)->group(
 
 Route::middleware('admin')->controller(AdminCategoriasController::class)->group(function () {
     Route::get('admin/categorias/index', 'index')->name('admin.categorias.index');
+    Route::get('admin/categoria/add', 'create')->name('admin.categorias.create');
+    Route::get('admin/categorias/edit/{id}', 'edit')->name('admin.categorias.edit');
+    Route::get('admin/categorias/{id}', 'show')->name('admin.categorias.show');
+    Route::post('admin/categorias', 'store')->name('admin.categorias.store');
+    Route::put('admin/categorias/{id}', 'update')->name('admin.categorias.update');
+    Route::delete('admin/categorias/{id}', 'delete')->name('admin.categorias.delete');
 });
 
 Route::middleware('admin')->controller(AdminUsersController::class)->group(function () {
