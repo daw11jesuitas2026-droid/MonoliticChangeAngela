@@ -67,6 +67,10 @@ Route::middleware('admin')->controller(AdminCategoriasController::class)->group(
 
 Route::middleware('admin')->controller(AdminUsersController::class)->group(function () {
     Route::get('admin/users/index', 'index')->name('admin.users.index');
+    Route::get('admin/users/edit/{id}', 'edit')->name('admin.users.edit');
+    Route::get('admin/users/{id}', 'show')->name('admin.users.show');
+    Route::put('admin/users/{id}', 'update')->name('admin.users.update');
+    Route::delete('admin/users/{id}', 'delete')->name('admin.users.delete');
 });
 
 require __DIR__.'/auth.php';
